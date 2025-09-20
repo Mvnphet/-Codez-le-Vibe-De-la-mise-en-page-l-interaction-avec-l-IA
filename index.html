@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie de Produits</title>
+<style>
+  :root {
+    --bg-color: #ffffff;
+    --text-color: #222;
+    --card-bg: #f9f9f9;
+    --card-shadow: rgba(0,0,0,0.1);
+  }
+
+  body.dark {
+    --bg-color: #1e1e1e;
+    --text-color: #f0f0f0;
+    --card-bg: #2a2a2a;
+    --card-shadow: rgba(0,0,0,0.5);
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s;
+  }
+
+  header {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  button#themeToggle {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+
+  .gallery {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    background-color: var(--card-bg);
+    box-shadow: 0 4px 8px var(--card-shadow);
+    border-radius: 10px;
+    width: 250px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.5s;
+    opacity: 0;
+    animation: fadeIn 0.8s forwards;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px var(--card-shadow);
+  }
+
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .card h3 {
+    margin: 0.5rem 0;
+  }
+
+  .card p {
+    padding: 0 1rem 1rem;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Galerie de Produits</h1>
+  <button id="themeToggle">Basculer le thème</button>
+</header>
+
+<div class="gallery">
+  <div class="card">
+    <img src="img/camera.jpg" alt="Produit 1">
+    <h3>Camera</h3>
+    <p>L'appareil photo est un instrument conçu pour capturer des images. Il transforme la lumière en une image fixe, qu'elle soit enregistrée sur une pellicule (argentique) ou sur un capteur électronique (numérique).</p>
+  </div>
+  <div class="card">
+    <img src="img/drone.jpg" alt="Produit 2">
+    <h3>Drone</h3>
+    <p>Le drone est un engin volant télécommandé, souvent équipé d'une caméra. C'est bien plus qu'un simple jouet ; c'est un outil polyvalent qui ouvre de nouvelles perspectives. Grâce à ses multiples hélices et à sa stabilité, il permet de capturer des images et des vidéos aériennes spectaculaires, impossibles à obtenir autrement.</p>
+  </div>
+  <div class="card">
+    <img src="img/casque.jpg" alt="Produit 3">
+    <h3>Casque Audio</h3>
+    <p>Le casque audio est un dispositif qui permet d'écouter du son de manière individuelle, sans déranger les autres. Il se compose de deux écouteurs, un pour chaque oreille, reliés par un arceau qui se pose sur la tête.</p>
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('themeToggle');
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+  });
+</script>
+</body>
+</html>
